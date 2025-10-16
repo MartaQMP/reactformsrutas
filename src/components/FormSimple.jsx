@@ -11,12 +11,20 @@ export default class FormSimple extends Component {
         console.log("Peticion lista!!!");
         //RECUPERAR EL VALOR DE UN OBJETO React:
         let nombre = this.cajaNombre.current.value;
-        console.log(nombre)
+        console.log(nombre);
+        this.setState({
+            nombre: nombre,
+        });
+    };
+
+    state = {
+        nombre: "",
     };
     render() {
         return (
             <div>
                 <h1>Formulario</h1>
+                {this.state.nombre !== "" && <h2>Nombre: {this.state.nombre}</h2>}
                 <form onSubmit={this.peticionFormulario}>
                     <label>Nombre: </label>
                     <input type="text" ref={this.cajaNombre} />
